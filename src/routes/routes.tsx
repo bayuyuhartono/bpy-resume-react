@@ -7,10 +7,17 @@ import { NotFoundScreen } from "@/screens/not-found"
 export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
-    // Latar kosong sewarna halaman selama route lazy (/work/:slug) dimuat pertama kali
+    // Latar kosong sewarna halaman selama route lazy (/work, /work/:slug) dimuat pertama kali
     hydrateFallbackElement: <div className="bg-background min-h-svh" />,
     children: [
       { path: "/", element: <HomeScreen /> },
+      {
+        path: "/work",
+        lazy: async () => {
+          const { WorkScreen } = await import("@/screens/work")
+          return { Component: WorkScreen }
+        },
+      },
       {
         path: "/work/:slug",
         lazy: async () => {

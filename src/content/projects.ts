@@ -1,9 +1,13 @@
 import digitalSignatureCover from "@/assets/projects/digital-signature.jpg"
 import eventRsvpCover from "@/assets/projects/event-rsvp.jpg"
 import juragan99Cover from "@/assets/projects/juragan99.jpg"
+import plesCoreCover from "@/assets/projects/ples-core.jpg"
 import rajaKonstruksiCover from "@/assets/projects/raja-konstruksi.jpg"
 import stagyCover from "@/assets/projects/stagy.jpg"
 import whatsappDashboardCover from "@/assets/projects/whatsapp-dashboard.jpg"
+import plesOnThePhone from "@/assets/ples-core/on-the-phone.jpg"
+import plesProfileSeo from "@/assets/ples-core/profile-seo.jpg"
+import plesPublishedPage from "@/assets/ples-core/published-page.jpg"
 import checkInDesk from "@/assets/stagy-venue/check-in-desk.png"
 import invitationBlast from "@/assets/stagy-venue/invitation-blast.png"
 import roomDisplay from "@/assets/stagy-venue/room-display.png"
@@ -12,7 +16,10 @@ import type { Project } from "@/types/content"
 
 const SOLO_ROLE = { heading: "End to end, solo" }
 
-/** Urutan di sini = urutan di Home, nomor (01–06), dan rantai "Next project". */
+/**
+ * Urutan di sini = nomor (01–07), urutan di halaman All work, dan rantai "Next project".
+ * Home hanya menampilkan HOME_WORK_COUNT project pertama.
+ */
 export const PROJECTS: Project[] = [
   {
     slug: "juragan99",
@@ -22,6 +29,7 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Android & iOS app from route search to QR boarding pass — 10,000+ active users within three months of launch.",
     featured: true,
+    platform: "mobile",
     tags: ["React Native", "Laravel"],
     cover: juragan99Cover,
     coverAlt: "Juragan99 app screens: home, schedule list, seat selection and QR boarding pass",
@@ -90,6 +98,7 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "My own event-ops product: guest import, WhatsApp & email invitations, QR + UHF RFID check-in, live venue screens, door prizes and reports. First run at Pertamina IIF 2026.",
     featured: true,
+    platform: "web",
     tags: ["Product", "Laravel", "RFID"],
     highlightTag: "Product",
     cover: stagyCover,
@@ -155,34 +164,38 @@ export const PROJECTS: Project[] = [
         },
       ],
     },
-    venue: [
-      {
-        image: checkInDesk,
-        alt: "Check-in desk with a hardware QR scanner field, camera scanner and live counts by guest tier",
-        label: "Check-in desk",
-        caption: "Hardware QR scanner and phone camera, with live counts by guest tier.",
-        position: "top-left",
-      },
-      {
-        image: invitationBlast,
-        alt: "Invitation blast screen with delivery status per guest",
-        label: "Invitation blast",
-        caption: "WhatsApp and email sending with delivery status for every guest.",
-        position: "top-left",
-      },
-      {
-        image: welcomeWall,
-        alt: "Welcome wall on the venue screen showing guests as they arrive",
-        label: "Welcome wall",
-        caption: "Each guest appears on the big screen the moment they pass the gate.",
-      },
-      {
-        image: roomDisplay,
-        alt: "Room display listing the guests currently inside a session room",
-        label: "Room display",
-        caption: "Who's inside each room right now, updated as guests tap in and out.",
-      },
-    ],
+    gallery: {
+      label: "In use",
+      heading: "At the venue",
+      shots: [
+        {
+          image: checkInDesk,
+          alt: "Check-in desk with a hardware QR scanner field, camera scanner and live counts by guest tier",
+          label: "Check-in desk",
+          caption: "Hardware QR scanner and phone camera, with live counts by guest tier.",
+          position: "top-left",
+        },
+        {
+          image: invitationBlast,
+          alt: "Invitation blast screen with delivery status per guest",
+          label: "Invitation blast",
+          caption: "WhatsApp and email sending with delivery status for every guest.",
+          position: "top-left",
+        },
+        {
+          image: welcomeWall,
+          alt: "Welcome wall on the venue screen showing guests as they arrive",
+          label: "Welcome wall",
+          caption: "Each guest appears on the big screen the moment they pass the gate.",
+        },
+        {
+          image: roomDisplay,
+          alt: "Room display listing the guests currently inside a session room",
+          label: "Room display",
+          caption: "Who's inside each room right now, updated as guests tap in and out.",
+        },
+      ],
+    },
     resell: {
       label: "Why it's a product",
       heading: "Built to resell",
@@ -215,6 +228,177 @@ export const PROJECTS: Project[] = [
     ctaLabel: "Run Stagy at your event",
   },
   {
+    slug: "ples-core",
+    kind: "case-study",
+    cardEyebrow: "Ples+ Connect · via Pesoros Dev · 2026",
+    cardTitle: "Ples+ Core — artist page builder",
+    cardSummary:
+      "One subdomain per artist, a block editor with live mobile and desktop preview, and one-click publish.",
+    featured: false,
+    platform: "web",
+    tags: ["Laravel", "Multi-tenant"],
+    cover: plesCoreCover,
+    coverAlt:
+      "Ples+ Core: the block editor on desktop, a published artist page on mobile and the mobile editor",
+    eyebrowName: "Ples+ Core",
+    titleLines: ["Every artist,", "their own page"],
+    intro:
+      "Ples+ Core is the landing-page platform behind Ples+ Connect. Each artist gets their own subdomain and a self-service editor to build a release page from blocks, preview it on mobile and desktop, and publish it without a developer.",
+    meta: [
+      { label: "Client", value: "Ples+ Connect" },
+      { label: "Role", value: "Engineering via Pesoros Dev" },
+      { label: "Live example", value: "nyamnyamcheese.plesconnect.app" },
+      { label: "Platforms", value: "Public pages · Web editor" },
+      { label: "Timeline", value: "2026" },
+    ],
+    stats: [
+      { value: "1", label: "Subdomain per artist" },
+      { value: "2", label: "Live previews: mobile and desktop" },
+      { value: "0", label: "Code needed to publish" },
+    ],
+    overview: {
+      label: "The problem",
+      heading: "A new release needs a page, fast",
+      body: "Musicians announce singles, videos and photo sets all the time, but a custom site for each release takes a developer. Ples+ wanted every artist on its platform to own a branded page they can update themselves.",
+    },
+    role: {
+      label: "What I built",
+      heading: "One platform, many artists",
+      body: "A multi-tenant Laravel platform that serves each artist from their own subdomain, plus the editor they use to build and publish their page, delivered for Ples+ through Pesoros Dev.",
+    },
+    features: {
+      label: "The editor",
+      heading: "From blocks to live page",
+      items: [
+        {
+          title: "Profile & SEO",
+          description:
+            "Artist name, release title, description, genre and the image shown when the link is shared, written into search and social preview tags.",
+        },
+        {
+          title: "Hero & theme",
+          description: "A main photo and theme settings that set the look of the whole page.",
+        },
+        {
+          title: "Blocks",
+          description:
+            "Free cards, release blocks with Spotify and Apple Music links, YouTube videos and photo galleries, each with its own layout options.",
+        },
+        { title: "Reorder", description: "Drag blocks to change their order on the page." },
+        {
+          title: "Preview",
+          description:
+            "Switch between mobile and desktop previews while editing, on a laptop or from a phone.",
+        },
+        {
+          title: "Publish",
+          description: "One click puts the changes live on the artist's own subdomain.",
+        },
+      ],
+    },
+    gallery: {
+      label: "In use",
+      heading: "NYAM NYAM CHEESE",
+      shots: [
+        {
+          image: plesPublishedPage,
+          alt: "Published artist page for NYAM NYAM CHEESE on desktop, with the single Sialan and streaming links",
+          label: "Published page",
+          caption:
+            "The band's release page for the single Sialan, with streaming links, videos and a photo gallery.",
+        },
+        {
+          image: plesProfileSeo,
+          alt: "Desktop editor showing the Profile and SEO settings next to a mobile preview",
+          label: "Profile & SEO",
+          caption: "Page details and share image, edited next to a live preview.",
+        },
+        {
+          image: plesOnThePhone,
+          alt: "Three phone screens: the published page, the block list in the mobile editor and the mobile preview",
+          label: "On the phone",
+          caption: "The public page, the block list and the live preview, all usable from a phone.",
+          wide: true,
+        },
+      ],
+    },
+    stack: [
+      { label: "Backend", value: "Laravel" },
+      { label: "Tenancy", value: "One subdomain per artist" },
+      { label: "Editor", value: "Block-based, drag to reorder, mobile & desktop preview" },
+      { label: "SEO", value: "Open Graph and Twitter card tags per page" },
+    ],
+    nextTitleLines: ["Ples+ Core —", "artist pages"],
+    ctaLabel: "See a live page",
+    ctaHref: "https://nyamnyamcheese.plesconnect.app",
+  },
+  {
+    slug: "raja-konstruksi",
+    kind: "case-study",
+    cardEyebrow: "Raja Konstruksi · via Pesoros Dev · 2026",
+    cardTitle: "Construction project management",
+    cardSummary:
+      "Budget vs. actual, daily reports, S-curve progress and material control with approvals.",
+    featured: false,
+    platform: "web",
+    tags: ["Laravel"],
+    cover: rajaKonstruksiCover,
+    coverAlt: "Raja Konstruksi project dashboard, S-curve and budget plan",
+    eyebrowName: "Raja Konstruksi",
+    titleLines: ["Construction", "project", "management"],
+    intro:
+      "Keeps every construction project's budget, progress and materials in one view, in English and Indonesian.",
+    meta: [
+      { label: "Client", value: "Raja Konstruksi" },
+      { label: "Role", value: "Sole engineer · Pesoros Dev" },
+      { label: "Platform", value: "Web app" },
+      { label: "Stack", value: "Laravel" },
+      { label: "Year", value: "2026" },
+    ],
+    stats: [
+      { value: "2", label: "Languages: English and Indonesian" },
+      { value: "Weekly", label: "S-curve progress tracking" },
+      { value: "1", label: "Dashboard across every project" },
+    ],
+    overview: {
+      label: "The brief",
+      heading: "Every project, one view",
+      body: "Raja Konstruksi needed budgets, site progress and materials for all its projects tracked in one place instead of scattered reports.",
+    },
+    role: {
+      ...SOLO_ROLE,
+      body: "I built the platform through Pesoros Dev: data model, Laravel application, approval flows, reporting and deployment at rajakonstruksi.co.id.",
+    },
+    features: {
+      label: "What I built",
+      heading: "The platform",
+      items: [
+        {
+          title: "Overview",
+          description: "A multi-project dashboard with budget, material and resource overview.",
+        },
+        { title: "Budget", description: "Budget plan versus actual tracking for each project." },
+        { title: "Progress", description: "Daily reports and weekly S-curve progress." },
+        {
+          title: "Materials",
+          description: "Purchase requests and material control with approvals.",
+        },
+        {
+          title: "Site files",
+          description: "Gantt chart, drawings, photo gallery and issue tracking.",
+        },
+      ],
+    },
+    stack: [
+      { label: "Backend", value: "Laravel" },
+      { label: "Platform", value: "Web app" },
+      { label: "Languages", value: "English · Indonesian" },
+      { label: "Live at", value: "rajakonstruksi.co.id" },
+    ],
+    nextTitleLines: ["Construction", "project management"],
+    ctaLabel: "Start a project",
+  },
+  {
     slug: "whatsapp-dashboard",
     kind: "case-study",
     cardEyebrow: "Juragan99 Trans · via Pesoros Dev · 2025",
@@ -222,6 +406,7 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Messaging, templates synced with Meta, analytics and logs for the WhatsApp Business API.",
     featured: false,
+    platform: "web",
     tags: ["Node.js", "React"],
     cover: whatsappDashboardCover,
     coverAlt: "WhatsApp business dashboard screens",
@@ -281,71 +466,6 @@ export const PROJECTS: Project[] = [
     ctaLabel: "Start a project",
   },
   {
-    slug: "raja-konstruksi",
-    kind: "case-study",
-    cardEyebrow: "Raja Konstruksi · via Pesoros Dev · 2026",
-    cardTitle: "Construction project management",
-    cardSummary:
-      "Budget vs. actual, daily reports, S-curve progress and material control with approvals.",
-    featured: false,
-    tags: ["Laravel"],
-    cover: rajaKonstruksiCover,
-    coverAlt: "Raja Konstruksi project dashboard, S-curve and budget plan",
-    eyebrowName: "Raja Konstruksi",
-    titleLines: ["Construction", "project", "management"],
-    intro:
-      "Keeps every construction project's budget, progress and materials in one view, in English and Indonesian.",
-    meta: [
-      { label: "Client", value: "Raja Konstruksi" },
-      { label: "Role", value: "Sole engineer · Pesoros Dev" },
-      { label: "Platform", value: "Web app" },
-      { label: "Stack", value: "Laravel" },
-      { label: "Year", value: "2026" },
-    ],
-    stats: [
-      { value: "2", label: "Languages: English and Indonesian" },
-      { value: "Weekly", label: "S-curve progress tracking" },
-      { value: "1", label: "Dashboard across every project" },
-    ],
-    overview: {
-      label: "The brief",
-      heading: "Every project, one view",
-      body: "Raja Konstruksi needed budgets, site progress and materials for all its projects tracked in one place instead of scattered reports.",
-    },
-    role: {
-      ...SOLO_ROLE,
-      body: "I built the platform through Pesoros Dev: data model, Laravel application, approval flows, reporting and deployment at rajakonstruksi.co.id.",
-    },
-    features: {
-      label: "What I built",
-      heading: "The platform",
-      items: [
-        {
-          title: "Overview",
-          description: "A multi-project dashboard with budget, material and resource overview.",
-        },
-        { title: "Budget", description: "Budget plan versus actual tracking for each project." },
-        { title: "Progress", description: "Daily reports and weekly S-curve progress." },
-        {
-          title: "Materials",
-          description: "Purchase requests and material control with approvals.",
-        },
-        {
-          title: "Site files",
-          description: "Gantt chart, drawings, photo gallery and issue tracking.",
-        },
-      ],
-    },
-    stack: [
-      { label: "Backend", value: "Laravel" },
-      { label: "Platform", value: "Web app" },
-      { label: "Languages", value: "English · Indonesian" },
-      { label: "Live at", value: "rajakonstruksi.co.id" },
-    ],
-    nextTitleLines: ["Construction", "project management"],
-    ctaLabel: "Start a project",
-  },
-  {
     slug: "digital-signature",
     kind: "case-study",
     cardEyebrow: "Universitas Tarumanagara · via Pesoros Dev · 2025",
@@ -353,6 +473,7 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Sign PDFs online with a verifiable QR stamp, signing history, approvals and delegations.",
     featured: false,
+    platform: "web",
     tags: ["Laravel"],
     cover: digitalSignatureCover,
     coverAlt: "Digital signature dashboard, signature upload and signing history",
@@ -412,6 +533,7 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Campus events filtered by faculty, one-click registration and QR e-tickets for check-in.",
     featured: false,
+    platform: "web",
     tags: ["Laravel"],
     cover: eventRsvpCover,
     coverAlt: "Event RSVP home page, event list and QR e-ticket",

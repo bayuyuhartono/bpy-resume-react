@@ -26,7 +26,13 @@ describe("metaForPath", () => {
     expect(metaForPath("/apa-saja").noindex).toBe(true)
   })
 
-  it("daftar halaman yang di-prerender = Home + semua project", () => {
-    expect(INDEXABLE_PATHS).toEqual(["/", ...PROJECTS.map((p) => `/work/${p.slug}`)])
+  it("halaman All work punya meta sendiri dan diindeks", () => {
+    const meta = metaForPath("/work")
+    expect(meta.title).toMatch(/^All work/)
+    expect(meta.noindex).toBeFalsy()
+  })
+
+  it("daftar halaman yang di-prerender = Home + All work + semua project", () => {
+    expect(INDEXABLE_PATHS).toEqual(["/", "/work", ...PROJECTS.map((p) => `/work/${p.slug}`)])
   })
 })

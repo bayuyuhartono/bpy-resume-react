@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { NAV_ITEMS, SECTION_IDS, SITE } from "@/lib/constants"
+import { NAV_ITEMS, ROUTES, SECTION_IDS, SITE } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { useUiStore } from "@/stores/use-ui-store"
 
@@ -20,9 +20,10 @@ export type SiteHeaderProps = {
   /**
    * home    = di atas hero, link anchor di halaman yang sama, CTA "Get in touch".
    * detail  = halaman project, link ke Home, CTA "All work".
+   * work    = halaman All work: CTA "Home", tanpa tombol menu di mobile (sesuai design).
    * minimal = tanpa CTA (404).
    */
-  variant?: "home" | "detail" | "minimal"
+  variant?: "home" | "detail" | "work" | "minimal"
   /** Section yang ditandai aktif di nav. */
   activeSection?: string
   /** Header melayang di atas konten (hero Home). */
@@ -85,49 +86,59 @@ export function SiteHeader({
         )}
         {variant === "detail" && (
           <Button asChild variant="pill-outline" size="pill-sm">
-            <Link to={sectionHref(SECTION_IDS.work)}>
+            <Link to={ROUTES.work}>
               <ArrowCircle direction="left" />
               All work
             </Link>
           </Button>
         )}
+        {variant === "work" && (
+          <Button asChild variant="pill-outline" size="pill-sm">
+            <Link to={ROUTES.home}>
+              <ArrowCircle direction="left" />
+              Home
+            </Link>
+          </Button>
+        )}
 
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button
-              variant="icon-outline"
-              size="icon-pill"
-              aria-label="Open menu"
-              className="md:hidden"
-            >
-              <Menu />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="border-border bg-background w-full gap-0">
-            <SheetHeader className="px-5 pt-5">
-              <SheetTitle className="type-display text-2xl">
-                {SITE.shortName}
-                <AccentMark />
-              </SheetTitle>
-              <SheetDescription className="sr-only">Site navigation</SheetDescription>
-            </SheetHeader>
-            <nav aria-label="Mobile" className="flex flex-col px-5 pt-6">
-              {items.map((item) => (
-                <Link
-                  key={item.sectionId}
-                  to={sectionHref(item.sectionId)}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "type-display border-b py-4 text-4xl",
-                    item.sectionId === activeSection ? "text-primary-text" : "text-foreground",
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+        {variant !== "work" && (
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="icon-outline"
+                size="icon-pill"
+                aria-label="Open menu"
+                className="md:hidden"
+              >
+                <Menu />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="border-border bg-background w-full gap-0">
+              <SheetHeader className="px-5 pt-5">
+                <SheetTitle className="type-display text-2xl">
+                  {SITE.shortName}
+                  <AccentMark />
+                </SheetTitle>
+                <SheetDescription className="sr-only">Site navigation</SheetDescription>
+              </SheetHeader>
+              <nav aria-label="Mobile" className="flex flex-col px-5 pt-6">
+                {items.map((item) => (
+                  <Link
+                    key={item.sectionId}
+                    to={sectionHref(item.sectionId)}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "type-display border-b py-4 text-4xl",
+                      item.sectionId === activeSection ? "text-primary-text" : "text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        )}
       </div>
     </header>
   )

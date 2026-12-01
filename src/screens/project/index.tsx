@@ -9,13 +9,13 @@ import { ROUTES, SECTION_IDS } from "@/lib/constants"
 import { NotFoundScreen } from "@/screens/not-found"
 import { NextProject } from "./components/organisms/next-project"
 import { ProjectCover } from "./components/organisms/project-cover"
+import { ProjectGallery } from "./components/organisms/project-gallery"
 import { ProjectFeatures } from "./components/organisms/project-features"
 import { ProjectIntro } from "./components/organisms/project-intro"
 import { ProjectOverview } from "./components/organisms/project-overview"
 import { ProjectStack } from "./components/organisms/project-stack"
 import { ProjectStats } from "./components/organisms/project-stats"
 import { ResellGrid } from "./components/organisms/resell-grid"
-import { VenueGallery } from "./components/organisms/venue-gallery"
 
 export function ProjectScreen() {
   const { slug } = useParams()
@@ -37,14 +37,14 @@ export function ProjectScreen() {
       <ProjectStats stats={project.stats} />
       <ProjectOverview overview={project.overview} role={project.role} />
       <ProjectFeatures {...project.features} />
-      {project.venue && <VenueGallery shots={project.venue} />}
+      {project.gallery && <ProjectGallery {...project.gallery} />}
       {project.resell && <ResellGrid {...project.resell} />}
       <ProjectStack stack={project.stack} />
       <NextProject
         titleLines={next.nextTitleLines}
         href={ROUTES.project(next.slug)}
         ctaLabel={project.ctaLabel}
-        ctaHref={ROUTES.section(SECTION_IDS.contact)}
+        ctaHref={project.ctaHref ?? ROUTES.section(SECTION_IDS.contact)}
       />
     </SiteLayout>
   )

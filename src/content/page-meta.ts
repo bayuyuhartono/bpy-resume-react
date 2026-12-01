@@ -25,6 +25,14 @@ export function homeMeta(): PageMeta {
   }
 }
 
+export function workMeta(): PageMeta {
+  return {
+    title: `All work – ${SITE.name}`,
+    description: `Products ${SITE.name} has built for Pesoros Dev and its clients: mobile apps, multi-tenant platforms and internal systems.`,
+    path: ROUTES.work,
+  }
+}
+
 export function projectMeta(project: Project): PageMeta {
   const kind = project.kind === "product" ? "Product" : "Case study"
   return {
@@ -48,10 +56,15 @@ export function notFoundMeta(path: string): PageMeta {
 /** Meta untuk path apa pun; dipakai script prerender. */
 export function metaForPath(path: string): PageMeta {
   if (path === ROUTES.home) return homeMeta()
+  if (path === ROUTES.work) return workMeta()
   const match = /^\/work\/([^/]+)$/.exec(path)
   const project = match ? getProject(match[1]) : undefined
   return project ? projectMeta(project) : notFoundMeta(path)
 }
 
 /** Halaman yang di-prerender dan masuk sitemap (404 di-prerender terpisah). */
-export const INDEXABLE_PATHS = [ROUTES.home, ...PROJECTS.map((p) => ROUTES.project(p.slug))]
+export const INDEXABLE_PATHS = [
+  ROUTES.home,
+  ROUTES.work,
+  ...PROJECTS.map((p) => ROUTES.project(p.slug)),
+]

@@ -1,20 +1,25 @@
 import { SectionLabel } from "@/components/atoms/section-label"
 import { SectionHeading } from "@/components/molecules/section-heading"
 import { cn } from "@/lib/utils"
-import type { VenueShot } from "@/types/content"
+import type { Project } from "@/types/content"
 
-export type VenueGalleryProps = {
-  shots: VenueShot[]
-}
+export type ProjectGalleryProps = NonNullable<Project["gallery"]>
 
-export function VenueGallery({ shots }: VenueGalleryProps) {
+/** Galeri screenshot "In use" (venue Stagy, halaman artis Ples+ Core, …). */
+export function ProjectGallery({ label, heading, shots }: ProjectGalleryProps) {
   return (
-    <section aria-label="At the venue" className="border-b">
+    <section aria-label={heading} className="border-b">
       <div className="container-page flex flex-col gap-6 py-14 md:gap-12 md:py-[clamp(72px,9vw,128px)]">
-        <SectionHeading label="In use" lines={["At the venue"]} />
+        <SectionHeading label={label} lines={[heading]} />
         <div className="grid gap-5 lg:grid-cols-2">
           {shots.map((shot) => (
-            <figure key={shot.label} className="bg-card m-0 flex flex-col overflow-hidden">
+            <figure
+              key={shot.label}
+              className={cn(
+                "bg-card m-0 flex flex-col overflow-hidden",
+                shot.wide && "lg:col-span-2",
+              )}
+            >
               <img
                 src={shot.image}
                 alt={shot.alt}

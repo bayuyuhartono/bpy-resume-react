@@ -8,7 +8,7 @@ export type ProjectOverviewProps = Pick<Project, "overview" | "role">
 export function ProjectOverview({ overview, role }: ProjectOverviewProps) {
   const blocks = [
     { label: overview.label, heading: overview.heading, body: overview.body },
-    { label: "My role", heading: role.heading, body: role.body },
+    { label: role.label ?? "My role", heading: role.heading, body: role.body },
   ]
 
   return (

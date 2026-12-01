@@ -9,11 +9,22 @@ export type ProjectCardProps = {
   project: Project
   number: string
   href: string
+  /**
+   * home = kartu featured melebar 2 kolom (desktop).
+   * grid = semua kartu seragam (halaman All work).
+   */
+  layout?: "home" | "grid"
   className?: string
 }
 
-export function ProjectCard({ project, number, href, className }: ProjectCardProps) {
-  const { featured } = project
+export function ProjectCard({
+  project,
+  number,
+  href,
+  layout = "home",
+  className,
+}: ProjectCardProps) {
+  const featured = layout === "home" && project.featured
   const plainTags = project.tags.filter((t) => t !== project.highlightTag).join(" · ")
 
   return (
@@ -50,12 +61,7 @@ export function ProjectCard({ project, number, href, className }: ProjectCardPro
           <DisplayHeading as="h3" size={featured ? "lg" : "md"}>
             {project.cardTitle}
           </DisplayHeading>
-          <p
-            className={cn(
-              "text-muted-foreground max-w-[620px] text-[15px] leading-normal md:text-base",
-              !featured && "hidden md:block",
-            )}
-          >
+          <p className="text-muted-foreground max-w-[620px] text-[15px] leading-normal md:text-base">
             {project.cardSummary}
           </p>
           <SectionLabel tone="subtle" size="sm" className={cn("mt-1", featured && "lg:hidden")}>

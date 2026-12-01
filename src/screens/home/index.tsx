@@ -15,7 +15,7 @@ import { projectNumber } from "@/content/project-helpers"
 import { PROJECTS } from "@/content/projects"
 import { homeMeta } from "@/content/page-meta"
 import { usePageMeta } from "@/hooks/use-page-meta"
-import { ROUTES, SECTION_IDS, SITE } from "@/lib/constants"
+import { HOME_WORK_COUNT, ROUTES, SECTION_IDS, SITE } from "@/lib/constants"
 import { LabelDivider } from "./components/molecules/label-divider"
 import { AboutSection } from "./components/organisms/about-section"
 import { ClientsStrip } from "./components/organisms/clients-strip"
@@ -51,8 +51,8 @@ export function HomeScreen() {
       <StackRibbons {...RIBBONS} />
       <ClientsStrip clients={CLIENTS} />
       <AboutSection {...ABOUT} />
-      <WorkSection>
-        {PROJECTS.map((project) => (
+      <WorkSection viewAll={{ href: ROUTES.work, count: PROJECTS.length }}>
+        {PROJECTS.slice(0, HOME_WORK_COUNT).map((project) => (
           <ProjectCard
             key={project.slug}
             project={project}

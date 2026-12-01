@@ -10,10 +10,19 @@ export type NextProjectProps = {
   titleLines: string[]
   href: string
   ctaLabel: string
+  /** Path internal, atau URL http(s) yang dibuka di tab baru. */
   ctaHref: string
 }
 
 export function NextProject({ titleLines, href, ctaLabel, ctaHref }: NextProjectProps) {
+  const external = /^https?:\/\//.test(ctaHref)
+  const ctaContent = (
+    <>
+      {ctaLabel}
+      <ArrowCircle tone="inverse" size="lg" />
+    </>
+  )
+
   return (
     <section aria-label="Next project" className="border-b">
       <div className="container-page flex flex-col gap-6 py-14 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-8 md:py-[clamp(72px,9vw,128px)]">
@@ -27,10 +36,13 @@ export function NextProject({ titleLines, href, ctaLabel, ctaHref }: NextProject
           </Link>
         </div>
         <Button asChild variant="pill" size="pill-lg" className="w-full md:w-auto">
-          <Link to={ctaHref}>
-            {ctaLabel}
-            <ArrowCircle tone="inverse" size="lg" />
-          </Link>
+          {external ? (
+            <a href={ctaHref} target="_blank" rel="noopener noreferrer">
+              {ctaContent}
+            </a>
+          ) : (
+            <Link to={ctaHref}>{ctaContent}</Link>
+          )}
         </Button>
       </div>
     </section>

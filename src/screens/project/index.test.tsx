@@ -31,6 +31,20 @@ describe("ProjectScreen", () => {
     )
   })
 
+  it("Ples+ Core: galeri NYAM NYAM CHEESE dan CTA ke halaman live di tab baru", () => {
+    renderAt("/work/ples-core")
+    expect(screen.getByText(/case study 03 — ples\+ core/i)).toBeInTheDocument()
+    expect(screen.getByRole("region", { name: /nyam nyam cheese/i })).toBeInTheDocument()
+    expect(screen.getByText("What I built")).toBeInTheDocument()
+    const cta = screen.getByRole("link", { name: /see a live page/i })
+    expect(cta).toHaveAttribute("href", "https://nyamnyamcheese.plesconnect.app")
+    expect(cta).toHaveAttribute("target", "_blank")
+    expect(screen.getByRole("link", { name: /construction/i })).toHaveAttribute(
+      "href",
+      "/work/raja-konstruksi",
+    )
+  })
+
   it("link next project mengarah ke project berikutnya dan berputar ke awal", () => {
     renderAt("/work/event-rsvp")
     expect(screen.getByRole("link", { name: /bus booking app/i })).toHaveAttribute(

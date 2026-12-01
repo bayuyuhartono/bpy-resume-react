@@ -15,14 +15,19 @@ export type NumberedItem = {
   description: string
 }
 
-export type VenueShot = {
+export type GalleryShot = {
   image: string
   alt: string
   label: string
   caption: string
   /** Fokus crop gambar; default center. */
   position?: "top-left" | "center"
+  /** Lebar penuh di grid galeri (desktop). */
+  wide?: boolean
 }
+
+/** Kategori untuk filter di halaman All work. */
+export type ProjectPlatform = "mobile" | "web"
 
 export type Project = {
   slug: string
@@ -38,6 +43,8 @@ export type Project = {
   tags: string[]
   /** Tag yang diberi warna accent, mis. "Product". */
   highlightTag?: string
+  /** Platform utama; dipakai filter Mobile/Web di halaman All work. */
+  platform: ProjectPlatform
 
   cover: string
   coverAlt: string
@@ -58,6 +65,8 @@ export type Project = {
     body: string
   }
   role: {
+    /** Default "My role". */
+    label?: string
     heading: string
     body: string
   }
@@ -66,7 +75,11 @@ export type Project = {
     heading: string
     items: NumberedItem[]
   }
-  venue?: VenueShot[]
+  gallery?: {
+    label: string
+    heading: string
+    shots: GalleryShot[]
+  }
   resell?: {
     label: string
     heading: string
@@ -76,6 +89,8 @@ export type Project = {
   /** Judul pendek untuk link "Next project". */
   nextTitleLines: string[]
   ctaLabel: string
+  /** Tujuan tombol CTA; default section contact. URL http(s) dibuka di tab baru. */
+  ctaHref?: string
 }
 
 export type Experience = {

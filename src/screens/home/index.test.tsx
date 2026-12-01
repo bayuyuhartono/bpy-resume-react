@@ -1,6 +1,7 @@
 import { screen, within } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import { PROJECTS } from "@/content/projects"
+import { HOME_WORK_COUNT } from "@/lib/constants"
 import { renderWithProviders } from "@/test/render"
 import { HomeScreen } from "."
 
@@ -10,12 +11,20 @@ describe("HomeScreen", () => {
     expect(screen.getByRole("heading", { level: 1, name: /bayu yuhartono/i })).toBeInTheDocument()
   })
 
-  it("menampilkan semua project dengan link ke halaman detail dan nomor berurutan", () => {
+  it("menampilkan project pilihan dengan nomor berurutan dan link ke All work", () => {
     renderWithProviders(<HomeScreen />)
     const work = document.getElementById("work")!
     const links = within(work).getAllByRole("link")
-    expect(links).toHaveLength(PROJECTS.length)
-    PROJECTS.forEach((project, i) => {
+    const featured = PROJECTS.slice(0, HOME_WORK_COUNT)
+    expect(links).toHaveLength(featured.length + 1)
+    expect(within(work).getByRole("link", { name: /view all work/i })).toHaveAttribute(
+      "href",
+      "/work",
+    )
+    expect(within(work).getByRole("link", { name: /view all work/i })).toHaveTextContent(
+      `(${PROJECTS.length})`,
+    )
+    featured.forEach((project, i) => {
       expect(links[i]).toHaveAttribute("href", `/work/${project.slug}`)
       expect(links[i]).toHaveTextContent(`${String(i + 1).padStart(2, "0")} —`)
     })
