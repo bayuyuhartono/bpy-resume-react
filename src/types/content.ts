@@ -26,9 +26,6 @@ export type GalleryShot = {
   wide?: boolean
 }
 
-/** Kategori untuk filter di halaman All work. */
-export type ProjectPlatform = "mobile" | "web"
-
 export type Project = {
   slug: string
   kind: "case-study" | "product"
@@ -43,8 +40,6 @@ export type Project = {
   tags: string[]
   /** Tag yang diberi warna accent, mis. "Product". */
   highlightTag?: string
-  /** Platform utama; dipakai filter Mobile/Web di halaman All work. */
-  platform: ProjectPlatform
 
   cover: string
   coverAlt: string

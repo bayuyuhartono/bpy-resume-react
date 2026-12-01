@@ -21,9 +21,6 @@ describe("HomeScreen", () => {
       "href",
       "/work",
     )
-    expect(within(work).getByRole("link", { name: /view all work/i })).toHaveTextContent(
-      `(${PROJECTS.length})`,
-    )
     featured.forEach((project, i) => {
       expect(links[i]).toHaveAttribute("href", `/work/${project.slug}`)
       expect(links[i]).toHaveTextContent(`${String(i + 1).padStart(2, "0")} —`)

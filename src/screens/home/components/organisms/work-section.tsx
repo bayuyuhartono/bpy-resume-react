@@ -8,17 +8,17 @@ import { SECTION_IDS } from "@/lib/constants"
 export type WorkSectionProps = {
   /** Kartu project (ProjectCard) disusun oleh screen. */
   children: ReactNode
-  /** Tombol "View all work (n)" di bawah grid. */
-  viewAll?: { href: string; count: number }
+  /** Link tombol "View all work" di bawah grid. */
+  viewAllHref?: string
 }
 
-export function WorkSection({ children, viewAll }: WorkSectionProps) {
+export function WorkSection({ children, viewAllHref }: WorkSectionProps) {
   return (
     <section id={SECTION_IDS.work} className="scroll-mt-4 border-b">
       <div className="container-page flex flex-col gap-7 py-16 md:gap-12 md:py-[clamp(72px,9vw,128px)]">
         <SectionHeading label="Selected work" lines={["Products I've shipped"]} align="center" />
         <div className="grid gap-5 lg:grid-cols-2">{children}</div>
-        {viewAll && (
+        {viewAllHref && (
           <div className="flex justify-center">
             <Button
               asChild
@@ -26,9 +26,9 @@ export function WorkSection({ children, viewAll }: WorkSectionProps) {
               size="pill-lg"
               className="w-full max-md:min-h-12 max-md:justify-center! max-md:px-6! md:w-auto"
             >
-              <Link to={viewAll.href}>
+              <Link to={viewAllHref}>
                 <span className="inline-flex items-center gap-2.5">
-                  View all work ({viewAll.count})
+                  View all work
                   {/* Mobile: panah polos; desktop: lingkaran accent (sesuai design) */}
                   <svg
                     aria-hidden="true"

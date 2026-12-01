@@ -29,7 +29,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Android & iOS app from route search to QR boarding pass — 10,000+ active users within three months of launch.",
     featured: true,
-    platform: "mobile",
     tags: ["React Native", "Laravel"],
     cover: juragan99Cover,
     coverAlt: "Juragan99 app screens: home, schedule list, seat selection and QR boarding pass",
@@ -98,7 +97,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "My own event-ops product: guest import, WhatsApp & email invitations, QR + UHF RFID check-in, live venue screens, door prizes and reports. First run at Pertamina IIF 2026.",
     featured: true,
-    platform: "web",
     tags: ["Product", "Laravel", "RFID"],
     highlightTag: "Product",
     cover: stagyCover,
@@ -235,7 +233,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "One subdomain per artist, a block editor with live mobile and desktop preview, and one-click publish.",
     featured: false,
-    platform: "web",
     tags: ["Laravel", "Multi-tenant"],
     cover: plesCoreCover,
     coverAlt:
@@ -340,7 +337,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Budget vs. actual, daily reports, S-curve progress and material control with approvals.",
     featured: false,
-    platform: "web",
     tags: ["Laravel"],
     cover: rajaKonstruksiCover,
     coverAlt: "Raja Konstruksi project dashboard, S-curve and budget plan",
@@ -406,7 +402,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Messaging, templates synced with Meta, analytics and logs for the WhatsApp Business API.",
     featured: false,
-    platform: "web",
     tags: ["Node.js", "React"],
     cover: whatsappDashboardCover,
     coverAlt: "WhatsApp business dashboard screens",
@@ -473,7 +468,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Sign PDFs online with a verifiable QR stamp, signing history, approvals and delegations.",
     featured: false,
-    platform: "web",
     tags: ["Laravel"],
     cover: digitalSignatureCover,
     coverAlt: "Digital signature dashboard, signature upload and signing history",
@@ -533,7 +527,6 @@ export const PROJECTS: Project[] = [
     cardSummary:
       "Campus events filtered by faculty, one-click registration and QR e-tickets for check-in.",
     featured: false,
-    platform: "web",
     tags: ["Laravel"],
     cover: eventRsvpCover,
     coverAlt: "Event RSVP home page, event list and QR e-ticket",

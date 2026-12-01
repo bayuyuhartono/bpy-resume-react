@@ -108,11 +108,6 @@ export const NAV_ITEMS = [
 /** Jumlah project yang tampil di section Work Home; sisanya di halaman All work. */
 export const HOME_WORK_COUNT = 4
 
-/** Chip filter di halaman All work, berurutan. */
-export const WORK_FILTERS = ["All", "Product", "Client", "Mobile", "Web"] as const
-
-export type WorkFilter = (typeof WORK_FILTERS)[number]
-
 export const PROJECT_TYPE_OPTIONS = [
   "Full-time role",
   "Freelance project",

@@ -51,7 +51,7 @@ export function HomeScreen() {
       <StackRibbons {...RIBBONS} />
       <ClientsStrip clients={CLIENTS} />
       <AboutSection {...ABOUT} />
-      <WorkSection viewAll={{ href: ROUTES.work, count: PROJECTS.length }}>
+      <WorkSection viewAllHref={ROUTES.work}>
         {PROJECTS.slice(0, HOME_WORK_COUNT).map((project) => (
           <ProjectCard
             key={project.slug}
