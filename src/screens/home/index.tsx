@@ -4,12 +4,12 @@ import { SiteHeader } from "@/components/organisms/site-header"
 import { SiteLayout } from "@/components/templates/site-layout"
 import {
   ABOUT,
-  CLIENTS,
   EDUCATION,
   EXPERIENCE,
   LANGUAGES,
   PROCESS,
   RIBBONS,
+  TECH_LOGOS,
 } from "@/content/profile"
 import { projectNumber } from "@/content/project-helpers"
 import { PROJECTS } from "@/content/projects"
@@ -18,7 +18,7 @@ import { usePageMeta } from "@/hooks/use-page-meta"
 import { HOME_WORK_COUNT, ROUTES, SECTION_IDS, SITE } from "@/lib/constants"
 import { LabelDivider } from "./components/molecules/label-divider"
 import { AboutSection } from "./components/organisms/about-section"
-import { ClientsStrip } from "./components/organisms/clients-strip"
+import { LogoStrip } from "./components/organisms/logo-strip"
 import { ContactForm } from "./components/organisms/contact-form"
 import { ContactSection } from "./components/organisms/contact-section"
 import { EducationSection } from "./components/organisms/education-section"
@@ -49,7 +49,7 @@ export function HomeScreen() {
     >
       <HeroSection />
       <StackRibbons {...RIBBONS} />
-      <ClientsStrip clients={CLIENTS} />
+      <LogoStrip items={TECH_LOGOS} />
       <AboutSection {...ABOUT} />
       <WorkSection viewAllHref={ROUTES.work}>
         {PROJECTS.slice(0, HOME_WORK_COUNT).map((project) => (

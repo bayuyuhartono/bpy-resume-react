@@ -1,4 +1,16 @@
-import type { Client, Education, Experience, LabelValue, NumberedItem, Stat } from "@/types/content"
+import laravelLogo from "@/assets/tech/laravel.svg"
+import nodejsLogo from "@/assets/tech/nodejs.svg"
+import phpLogo from "@/assets/tech/php.svg"
+import reactLogo from "@/assets/tech/react.svg"
+import typescriptLogo from "@/assets/tech/typescript.svg"
+import type {
+  Education,
+  Experience,
+  LabelValue,
+  LogoItem,
+  NumberedItem,
+  Stat,
+} from "@/types/content"
 
 /** Isi dua pita marquee di bawah hero. */
 export const RIBBONS = {
@@ -16,13 +28,13 @@ export const RIBBONS = {
   services: ["Mobile apps", "Web platforms", "Backend & APIs", "Full-stack", "End-to-end delivery"],
 }
 
-// Logo: taruh file di src/assets/clients/, import di atas, lalu isi `logo`.
-export const CLIENTS: Client[] = [
-  { name: "Juragan99" },
-  { name: "Pintar Ventura" },
-  { name: "Katadata" },
-  { name: "Untar" },
-  { name: "Raja Konstruksi" },
+/** Strip logo tech di bawah hero. SVG dari simple-icons (CC0; PHP CC BY-SA 4.0). */
+export const TECH_LOGOS: LogoItem[] = [
+  { name: "Node.js", logo: nodejsLogo },
+  { name: "TypeScript", logo: typescriptLogo },
+  { name: "React Native", logo: reactLogo },
+  { name: "PHP", logo: phpLogo },
+  { name: "Laravel", logo: laravelLogo },
 ]
 
 export const ABOUT = {
