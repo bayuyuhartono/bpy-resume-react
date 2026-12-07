@@ -10,6 +10,12 @@ export type Stat = {
   label: string
 }
 
+/** Client di strip bawah hero. `logo` = URL hasil import aset; tanpa logo tampil nama. */
+export type Client = {
+  name: string
+  logo?: string
+}
+
 export type NumberedItem = {
   title: string
   description: string
