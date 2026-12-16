@@ -24,7 +24,7 @@ export const SITE = {
   role: "Software Engineer",
   tagline: "Software Engineer — Mobile · Web · Backend",
   title: "Bayu Yuhartono – Software Engineer",
-  location: "Jakarta, Indonesia",
+  location: "Surabaya, Indonesia",
   availability: "open to remote & relocation",
   email: "bayuyuhartono@gmail.com",
   cvPath: "/cv.pdf",
@@ -35,7 +35,7 @@ export const SITE = {
    */
   url: "https://bayuyuhartono.com",
   description:
-    "Bayu Yuhartono — software engineer building mobile, web and backend systems. Founder of Pesoros Dev, based in Jakarta.",
+    "Bayu Yuhartono — software engineer building mobile, web and backend systems. Founder of Pesoros Dev, based in Surabaya.",
   locale: "en_US",
   /** Gambar Open Graph default (1200×630) di folder public/. */
   ogImage: {

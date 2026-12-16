@@ -19,7 +19,7 @@ export function homeMeta(): PageMeta {
       image: absoluteUrl(SITE.ogImage.path),
       email: `mailto:${SITE.email}`,
       worksFor: { "@type": "Organization", name: SITE.worksFor },
-      address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+      address: { "@type": "PostalAddress", addressLocality: "Surabaya", addressCountry: "ID" },
       sameAs: SOCIAL_LINKS.filter((link) => link.kind === "profile").map((link) => link.href),
     },
   }
