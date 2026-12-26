@@ -42,7 +42,7 @@ export const ABOUT = {
   headingLines: ["Building with purpose,", "shipping with impact"],
   story: [
     "I'm a software engineer with 8+ years of experience building mobile, web and backend systems for fintech, media, education, transportation and construction companies. I usually own delivery end to end — architecture, implementation, release and working directly with clients and product teams.",
-    "In 2022 I founded Pesoros Dev, a one-person software studio. Its first product, Juragan99, reached 10,000+ active users within three months of launch; since then I've shipped platforms for clients in construction and education.",
+    "I'm currently freelancing per project for clients in transportation, construction and education, and looking for a full-time role. I also built Juragan99, a bus-booking app that reached 10,000+ active users within three months of launch.",
   ],
   stack: [
     { label: "Mobile", value: "React Native · Flutter · Swift · Kotlin" },
@@ -82,14 +82,14 @@ export const PROCESS: NumberedItem[] = [
 export const EXPERIENCE: Experience[] = [
   {
     company: "Pesoros Dev",
-    period: "2022 — Now",
+    period: "Mar 2025 — Now",
     current: true,
-    role: "Founder & Software Engineer · Solo studio · Remote",
+    role: "Software Engineer · Freelance, per project · Remote",
     bullets: [
-      "Founded Pesoros Dev, a one-person software studio, in 2022; running it full-time since January 2025.",
-      "Built and shipped Juragan99, the studio's first product — a bus-booking platform for Android, iOS and web with 10,000+ active users within 3 months of launch.",
-      "Delivered platforms for Raja Konstruksi and Universitas Tarumanagara, plus a campus management system.",
-      "Own every engagement end to end: client communication, architecture, development, deployment and maintenance.",
+      "Freelance, per-project work for clients in transportation, construction and education.",
+      "Built and launched Stagy, an event check-in platform with QR and UHF RFID check-in. First run at Pertamina IIF 2026.",
+      "Delivered platforms for Raja Konstruksi and Universitas Tarumanagara.",
+      "Handle each project end to end: client communication, architecture, development, deployment and maintenance.",
     ],
   },
   {
@@ -103,8 +103,17 @@ export const EXPERIENCE: Experience[] = [
     ],
   },
   {
+    company: "Juragan99",
+    period: "Apr 2022 — Aug 2022",
+    role: "Software Engineer · Freelance project",
+    bullets: [
+      "Built and shipped a bus-booking platform for Android, iOS and web that reached 10,000+ active users within 3 months of launch.",
+      "Delivered seat selection, virtual-account payments and QR boarding passes.",
+    ],
+  },
+  {
     company: "Katadata Indonesia",
-    period: "Feb 2020 — Aug 2022",
+    period: "Feb 2020 — Mar 2022",
     role: "Software Engineer · Contract",
     bullets: [
       "Owned end-to-end development of katadata.co.id and databoks.katadata.co.id, two leading data-journalism platforms.",

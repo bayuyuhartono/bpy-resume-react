@@ -35,8 +35,8 @@ export function WorkScreen() {
               <AccentMark />
             </DisplayHeading>
             <p className="text-subtle-foreground max-w-[720px] text-base leading-[1.6] md:text-[clamp(17px,1.6vw,21px)]">
-              Products I've built for my own studio, Pesoros Dev, and for its clients: mobile apps,
-              multi-tenant platforms and internal systems.
+              Freelance projects and products I've shipped: mobile apps, multi-tenant platforms and
+              internal systems.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">

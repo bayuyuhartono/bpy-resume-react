@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "juragan99",
     kind: "case-study",
-    cardEyebrow: "Juragan99 Trans · via Pesoros Dev · 2022–Now",
+    cardEyebrow: "Juragan99 Trans · Freelance project · 2022",
     cardTitle: "Bus booking app",
     cardSummary:
       "Android & iOS app from route search to QR boarding pass — 10,000+ active users within three months of launch.",
@@ -39,15 +39,15 @@ export const PROJECTS: Project[] = [
       "An Android, iOS and web app that takes passengers from route search to a QR boarding pass. It reached 10,000+ active users within three months of launch.",
     meta: [
       { label: "Client", value: "Juragan99 Trans" },
-      { label: "Role", value: "Founder & sole engineer" },
+      { label: "Role", value: "Freelance · sole engineer" },
       { label: "Platforms", value: "Android · iOS · Web" },
       { label: "Stack", value: "React Native · Laravel" },
-      { label: "Timeline", value: "2022 — Now" },
+      { label: "Timeline", value: "Apr — Aug 2022" },
     ],
     stats: [
       { value: "10K", accent: "+", label: "Active users in 3 months" },
       { value: "3", label: "Platforms, built solo" },
-      { value: "2022", accent: "→", label: "Live and maintained since launch" },
+      { value: "2022", accent: "→", label: "Built as a freelance project" },
     ],
     overview: {
       label: "The brief",
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     },
     role: {
       ...SOLO_ROLE,
-      body: "As the founder of Pesoros Dev, I built it alone: architecture, the React Native app, the Laravel API, payment integration, release, and the development and maintenance that has continued since 2022.",
+      body: "This was a freelance project, and I built it alone: architecture, the React Native app, the Laravel API, payment integration and release.",
     },
     features: {
       label: "What I built",
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
       "Stagy is the event-ops platform I built and sell through Pesoros Dev. It covers the whole guest journey, from the organizer's spreadsheet to the closing report, and runs live at the venue on QR scanners and a UHF RFID gate.",
     meta: [
       { label: "Type", value: "Own product" },
-      { label: "Role", value: "Founder · product & engineering" },
+      { label: "Role", value: "Solo · product & engineering" },
       { label: "First deployment", value: "Pertamina IIF 2026" },
       { label: "Platforms", value: "Web admin · Venue screens · RFID gate" },
       { label: "Timeline", value: "2026 — Now" },

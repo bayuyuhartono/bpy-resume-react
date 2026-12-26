@@ -2,6 +2,7 @@ import { DisplayHeading } from "@/components/atoms/display-heading"
 import { SectionLabel } from "@/components/atoms/section-label"
 import { SectionHeading } from "@/components/molecules/section-heading"
 import { SECTION_IDS } from "@/lib/constants"
+import { cn } from "@/lib/utils"
 import type { Experience } from "@/types/content"
 
 export type ExperienceSectionProps = {
@@ -17,7 +18,10 @@ export function ExperienceSection({ items }: ExperienceSectionProps) {
           {items.map((job) => (
             <article
               key={job.company}
-              className="flex flex-col gap-2 border px-4.5 py-5 md:gap-3 md:px-6 md:py-7"
+              className={cn(
+                "flex flex-col gap-2 border px-4.5 py-5 md:gap-3 md:px-6 md:py-7",
+                job.current && "lg:col-span-2",
+              )}
             >
               <div className="flex flex-col-reverse gap-2 md:flex-row md:flex-wrap md:justify-between md:gap-3">
                 <DisplayHeading as="h3" size="company">
